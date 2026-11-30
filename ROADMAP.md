@@ -8,6 +8,10 @@ ohne die getrennten Repos, Releases und F-Droid-Einträge aufzugeben.
 - **M3-Einstellungsgerüst** geteilt (DammZeit, DammZahlen, DammTable, DammBoard) – vorher viermal kopiert.
 - **Versionsvergleich** geteilt (alle fünf Apps) – behebt den „-beta“-Unterschied, mit Test fürs Datumsschema.
 
+- **Update-Zeitfenster** (`UpdateZeit`) geteilt – vorher sechsmal identisch kopiert.
+- **Update-Client und -Installer** (`GithubUpdate`) geteilt: DammZeit, DammZahlen, DammBoard, DammAPP (ganz),
+  DammTable (Installer; der Client bleibt wegen der verschlüsselten Updates eigen), DammLauncher behält die 7-Tage-Sperre.
+
 ## Als Nächstes (in dieser Reihenfolge)
 1. **Update-Client vereinheitlichen.** Heute je App unterschiedlich (DammZahlen 160 Z., DammLauncher 237 Z.,
    DammBoard eigene `UpdateClient.kt`). Eine kanonische Fassung bauen: GitHub-Release abrufen, APK mit gleicher
