@@ -1,6 +1,6 @@
 # damm-core
 
-Gemeinsame Quellen der Damm-Schul-Apps (DammBoard, DammTable, DammZeit, DammZahlen, DammLauncher).
+Gemeinsame Quellen der Damm-Schul-Apps (DammBoard, DammTable, DammZeit, DammZahlen, DammLauncher, DammAPP, DammBlitz, DammKeyboard).
 Reiner Kotlin-Quellcode im neutralen Paket `de.oejendorferdamm.core`, als **Git-Submodul** in jede App
 eingebunden (`core/`). So bleibt jede App ein eigenes, F-Droid-taugliches Repo mit eigenem Release –
 die gemeinsamen Teile liegen nur einmal hier.
