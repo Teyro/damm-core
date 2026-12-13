@@ -25,7 +25,7 @@ import java.security.MessageDigest
  *
  * Die App braucht einen FileProvider mit der Authority `<paket>.fileprovider`, der `cache/update/` freigibt.
  */
-class GithubUpdate(repo: String, private val name: String = repo, private val maxBytes: Long = 150L * 1024 * 1024) {
+class GithubUpdate(repo: String, private val name: String = repo, private val maxBytes: Long = 150L * 1024 * 1024) : UpdateQuelle {
     private val api = "https://api.github.com/repos/Teyro/$repo/releases/latest"
     private val download = "https://github.com/Teyro/$repo/releases/download/"
 
@@ -45,6 +45,8 @@ class GithubUpdate(repo: String, private val name: String = repo, private val ma
     suspend fun pruefen(): Info? = withContext(Dispatchers.IO) { runCatching { abrufen() }.getOrNull() }
 
     /** Wie [pruefen], aber mit Fehler (für „Jetzt suchen“ mit Meldung) */
+    override suspend fun suchen(): Result<Info> = abrufenMitFehler()
+
     suspend fun abrufenMitFehler(): Result<Info> = withContext(Dispatchers.IO) { runCatching { abrufen() ?: throw IOException("Release ohne APK-Anhang gefunden") } }
 
     private fun abrufen(): Info? {
@@ -74,7 +76,7 @@ class GithubUpdate(repo: String, private val name: String = repo, private val ma
     }
 
     /** Lädt die APK nach `cache/update/<name>.apk` und prüft die Signatur; wirft bei jedem Fehler (Datei wird dann gelöscht) */
-    suspend fun laden(context: Context, info: Info, fortschritt: (Float) -> Unit = {}): File {
+    override suspend fun laden(context: Context, info: Info, fortschritt: (Float) -> Unit): File {
         val ziel = herunterladen(info.url, File(File(context.cacheDir, "update").apply { mkdirs() }, "$name.apk"), info.groesse, fortschritt)
         return when (pruefe(context, ziel)) {
             Pruefung.IN_ORDNUNG -> ziel
